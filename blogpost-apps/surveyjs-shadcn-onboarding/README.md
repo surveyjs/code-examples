@@ -18,8 +18,10 @@ when you change the theme.
 
 ## Run it
 
+Copy just this example (no need to clone the whole repository):
+
 ```bash
-git clone <this-repo>
+npx degit surveyjs/code-examples/blogpost-apps/surveyjs-shadcn-onboarding surveyjs-shadcn-onboarding
 cd surveyjs-shadcn-onboarding
 npm install
 npm run dev
@@ -27,15 +29,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Follow along step by step
-
-Each step is a git tag, so you can compare your code with ours:
-
-```bash
-git checkout step-1-setup      # plain shadcn/ui app
-git checkout step-2-adapter    # SurveyJS + adapter, two-question form
-git checkout step-3-full-form  # the full onboarding form
-```
+## How it's built
 
 ### Step 1: a shadcn/ui app
 
@@ -60,8 +54,10 @@ import "survey-core/themes/adapters/icons/lucide" // Lucide icons, like shadcn
 setupThemeAdapter("shadcn") // shadcn Field conventions: description under input, errors below
 ```
 
+A minimal form component (the full version in this repo is
+`src/components/survey/onboarding.tsx`):
+
 ```tsx
-// src/components/survey/survey-form.tsx
 "use client"
 import "@/lib/survey-setup"
 import { useState } from "react"
@@ -69,6 +65,10 @@ import { Model } from "survey-core"
 import { Survey } from "survey-react-ui"
 import "survey-core/survey-core.css"
 import "survey-core/themes/adapters/shadcn-base-nova.css" // ← match components.json "style"
+
+const surveyJson = {
+  elements: [{ type: "text", name: "name", title: "What's your name?", isRequired: true }],
+}
 
 export default function SurveyForm() {
   const [survey] = useState(() => new Model(surveyJson))
@@ -107,7 +107,7 @@ rendering works too.
    @import "tailwindcss" theme(static);
    ```
 
-   This repo adds it in step 2.
+   This repo already includes it in `src/app/globals.css`.
 
 2. **Keep shadcn tokens on `:root` / `.dark`.** The adapter reads them at runtime.
    Values defined only inside `@theme inline` aren't available as CSS variables.
