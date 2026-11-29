@@ -1,0 +1,22 @@
+/*
+ * App-level tweaks for SurveyJS, loaded AFTER the adapter.
+ *
+ * The adapter maps shadcn's tokens (colors, radius, spacing, control sizes).
+ * It can't know your page layout, so spacing decisions that belong to *this app*
+ * live here — expressed with SurveyJS --sjs2-* layout tokens and Tailwind's --spacing.
+ */
+.sjs-theme-overrides {
+  /* Keep the step indicator compact and give the header some air, like a shadcn page header. */
+  --sjs2-layout-component-survey-description-padding-bottom: calc(var(--spacing) * 2);
+
+  /* The adapter sizes page titles like the survey title (text-2xl). In this app each
+     page is a sub-step, so we step it down to text-lg. */
+  --sjs2-typography-font-size-component-page-title: var(--text-lg);
+}
+
+/* Component-level exception: make the price on the Plan page stand out.
+   Tokens can't target a single question, so a plain selector is the right tool here. */
+.sjs-theme-overrides [data-name="quote"] .sd-expression {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-semibold);
+}
